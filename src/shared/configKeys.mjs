@@ -42,7 +42,7 @@ function canonicalConfigKey(key) {
   }
 
   const dotted = raw.split(".");
-  if (dotted.length === 1) return raw;
+  if (dotted.length === 1) return canonicalField(raw);
 
   const head = dotted[0].toLowerCase().replace(/_/g, "");
   const rest = dotted.slice(1);
