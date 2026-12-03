@@ -10,7 +10,7 @@ function groupByFile(comments) {
   }
   for (const k of Object.keys(out)) {
     out[k].sort(
-      (a, b) => (SEVERITY_ORDER[a.severity || ""] ?? 9) - (SEVERITY_ORDER[b.severity || ""] ?? 9)
+      (a, b) => (SEVERITY_ORDER[String(a.severity || "").toLowerCase()] ?? 9) - (SEVERITY_ORDER[String(b.severity || "").toLowerCase()] ?? 9)
     );
   }
   return out;
@@ -31,7 +31,7 @@ function filterAndSortComments(comments, { severities, categories, sort = "sever
   } else {
     list.sort(
       (a, b) =>
-        (SEVERITY_ORDER[a.severity || ""] ?? 9) - (SEVERITY_ORDER[b.severity || ""] ?? 9) ||
+        (SEVERITY_ORDER[String(a.severity || "").toLowerCase()] ?? 9) - (SEVERITY_ORDER[String(b.severity || "").toLowerCase()] ?? 9) ||
         String(a.path || "").localeCompare(String(b.path || ""))
     );
   }
