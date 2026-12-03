@@ -27,7 +27,11 @@ function errorMessage(err) {
 function redactSecrets(text) {
   return String(text ?? "")
     .replace(/\bsk-[A-Za-z0-9_-]{8,}\b/g, "sk-***")
-    .replace(/\b(api[_-]?key|auth[_-]?token|password|secret)\s*[:=]\s*(["']?)[^\s"']+\2/gi, "$1=***");
+    .replace(
+      /\b([A-Za-z0-9_]*?(?:api[_-]?key|auth[_-]?token|password|secret))\s*[:=]\s*(["']?)[^\s"']+\2/gi,
+      "$1=***"
+    )
+    .replace(/\bBearer\s+[A-Za-z0-9._\-+/=]+/gi, "Bearer ***");
 }
 
 function classifyRunError(err, extra = {}) {

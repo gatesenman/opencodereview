@@ -15,7 +15,7 @@ function asPositiveInt(name, value, min = 1) {
  */
 function validateRunOptions(kind, o = {}) {
   const errors = [];
-  if (!o.repoDir) errors.push("Choose a repository folder first (bottom-left).");
+  if (!String(o.repoDir || "").trim()) errors.push("Choose a repository folder first (bottom-left).");
   if (kind === "review") {
     if (o.mode === "range" && (!String(o.from || "").trim() || !String(o.to || "").trim())) {
       errors.push("Range mode needs both --from and --to.");

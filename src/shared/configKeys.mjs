@@ -42,7 +42,7 @@ function canonicalConfigKey(key) {
   }
 
   const dotted = raw.split(".");
-  if (dotted.length === 1) return raw;
+  if (dotted.length === 1) return canonicalField(raw);
 
   const head = dotted[0].toLowerCase().replace(/_/g, "");
   const rest = dotted.slice(1);
@@ -77,12 +77,25 @@ function canonicalConfigKey(key) {
 }
 
 /** Map UI language picks to values used in CLI examples (`English`). */
+function languageLocaleKey(value) {
+  return String(value || "").trim().toLowerCase().replace(/_/g, "-");
+}
+
 function languageConfigValue(uiValue) {
   const v = String(uiValue || "").trim();
   if (!v) return "";
-  const lower = v.toLowerCase();
-  if (lower === "en" || lower === "eng" || lower === "english") return "English";
-  if (lower === "zh" || lower === "zh-cn" || lower === "cn" || lower === "chinese" || lower === "中文") {
+  const lower = languageLocaleKey(v);
+  if (lower === "en" || lower === "eng" || lower === "english" || lower === "en-us" || lower === "en-gb") {
+    return "English";
+  }
+  if (
+    lower === "zh" ||
+    lower === "zh-cn" ||
+    lower === "zh-hans" ||
+    lower === "cn" ||
+    lower === "chinese" ||
+    v === "中文"
+  ) {
     return "Chinese";
   }
   return v;
@@ -91,9 +104,18 @@ function languageConfigValue(uiValue) {
 function languageSelectValue(configValue) {
   const v = String(configValue || "").trim();
   if (!v) return "";
-  const lower = v.toLowerCase();
-  if (lower === "en" || lower === "eng" || lower === "english") return "en";
-  if (lower === "zh" || lower === "zh-cn" || lower === "cn" || lower === "chinese" || v === "中文") {
+  const lower = languageLocaleKey(v);
+  if (lower === "en" || lower === "eng" || lower === "english" || lower === "en-us" || lower === "en-gb") {
+    return "en";
+  }
+  if (
+    lower === "zh" ||
+    lower === "zh-cn" ||
+    lower === "zh-hans" ||
+    lower === "cn" ||
+    lower === "chinese" ||
+    v === "中文"
+  ) {
     return "zh";
   }
   return v;
