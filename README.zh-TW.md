@@ -14,9 +14,9 @@ OpenCodeReview desktop application
 
 *啓動後的程式碼審查介面*
 
-![設置：應用偏好與 CLI 路徑](docs/screenshots/03-settings.webp)
+![設定：應用偏好與 CLI 路徑](docs/screenshots/03-settings.webp)
 
-*設置：應用偏好與 CLI 路徑*
+*設定：應用偏好與 CLI 路徑*
 
 ![審查與掃描歷史](docs/screenshots/11-history.webp)
 
